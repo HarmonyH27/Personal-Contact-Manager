@@ -10,6 +10,14 @@
 
    try {
    
+        $checkStmt = $pdo->prepare("SELECT * FROM user_tb WHERE email = ?")
+
+        if($checkStmt->execute[$username]) {
+            if($checkStmt->fetch()){
+                returnWithError("email already used")
+            }
+        }
+
         $stmt = $pdo->prepare("INSERT INTO user_tb (first_name, last_name, email, password) VALUES (?, ?, ?, ?)"); 
 
         if ($stmt->execute([$firstName, $lastName, $username, $password])) {
